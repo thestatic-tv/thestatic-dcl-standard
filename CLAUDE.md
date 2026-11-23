@@ -32,10 +32,14 @@ npm run deploy:test    # Test world
 ```typescript
 staticTV = new StaticTVClient({
   apiKey: 'dcls_YOUR_KEY_HERE',
+  onVideoPlay: (url) => playVideoOnScreen(url),  // the screen: with the key alone a guide pick plays nowhere
+  onVideoStop: () => stopVideoOnScreen(),
   guideUI: { onVideoSelect: handleVideoSelect },
   chatUI: { position: 'right' }
 })
 ```
+
+The guide and chat exist only once the session's answer names the tier, so `initializeUI()` waits before it starts them.
 
 Get a key at [thestatic.tv/dashboard](https://thestatic.tv/dashboard).
 
