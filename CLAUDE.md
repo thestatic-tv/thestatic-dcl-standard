@@ -1,59 +1,61 @@
-# thestatic-dcl-standard - AI Session Entry
+# CLAUDE.md: TheStatic.tv STANDARD tier template
+
+Notes for an AI assistant (or you) working in a clone of this template. The README is the full walkthrough.
 
 ## What this is
 
-A **starter template** demonstrating the STANDARD tier of `@thestatic-tv/dcl-sdk`.
-Users clone this to get a Decentraland scene with video streaming, a channel guide, and real-time chat.
+A starter Decentraland scene (SDK 7) connected to [thestatic.tv](https://thestatic.tv) through the [`@thestatic-tv/dcl-sdk`](https://www.npmjs.com/package/@thestatic-tv/dcl-sdk) package on its STANDARD tier: a video screen fed by thestatic.tv's channels, the Guide UI (the on-screen GUIDE button), the Chat UI (CHAT), watch time and visitor analytics.
 
-**This is not a production scene.** It's a reference implementation / clone-me template.
-The equivalent deployed production scene is `thestatic-hq` (or `thestatic-popup` for showcase).
+## Files
 
-## What STANDARD tier provides
+- `src/index.ts`: the scene. It builds the screen, plays what the SDK hands it and draws the SDK's UI.
+- `src/DELETE_THIS_DEMO.ts`: a demo key and the demo visuals (floor, frame, info panel, buttons). When you use your own key, delete it and its imports at the top of `index.ts`, and pass your key to `StaticTVClient` directly.
+- `scene.json`: parcels, spawn point, title. `package.json`: the SDK and Decentraland's tools.
+- Code style: the Prettier settings in `package.json` (no semicolons, single quotes, 120 columns).
 
-- Video screen with channel selection
-- Guide UI (browse live/scheduled channels - on-screen GUIDE button)
-- Chat UI (real-time messages - on-screen CHAT button)
-- Heartbeat tracking (watch time metrics)
-- Visitor analytics
-
-## Quick commands
-
-```bash
-npm install
-npm start              # Local preview
-npm run deploy         # Deploy to mainnet (after updating scene.json)
-npm run deploy:test    # Test world
-```
-
-## Key file
-
-`src/index.ts` - Initialize with a Standard tier key (`dcls_*` prefix):
+## How the SDK is wired
 
 ```typescript
 staticTV = new StaticTVClient({
-  apiKey: 'dcls_YOUR_KEY_HERE',
-  onVideoPlay: (url) => playVideoOnScreen(url),  // the screen: with the key alone a guide pick plays nowhere
+  apiKey: 'dcls_YOUR_API_KEY_HERE',  // the template wraps it in getDemoKey() until you delete the demo file
+  onVideoPlay: (url) => playVideoOnScreen(url),
   onVideoStop: () => stopVideoOnScreen(),
   guideUI: { onVideoSelect: handleVideoSelect },
   chatUI: { position: 'right' }
 })
 ```
 
-The guide and chat exist only once the session's answer names the tier, so `initializeUI()` waits before it starts them.
+- The scene owns the screen: the SDK says what to play through `onVideoPlay` and `onVideoStop`. With the key alone, a guide pick plays nowhere.
+- The guide and chat exist only once the session's answer names the tier, so `initializeUI()` waits (up to 10 seconds) before it starts them.
+- `ReactEcsRenderer.setUiRenderer` draws `staticTV.guideUI` and `staticTV.chatUI`; without it they never appear.
 
-Get a key at [thestatic.tv/dashboard](https://thestatic.tv/dashboard).
+## Run it
 
-## SDK tiers (for context)
+```bash
+npm install
+npm start              # local preview; the demo key works until you add yours
+npm run build          # build the scene
+npm run deploy         # deploy to Decentraland
+```
 
-| Tier | Key prefix | Features |
-|------|-----------|---------|
-| Free | `dcls_*` | Visitor tracking only |
-| **Standard** | `dcls_*` | Video + Guide + Chat - **this template** |
-| Pro | `dcls_*` | + Admin Panel |
+## Your key
 
-See `thestatic-dcl-free` and `thestatic-dcl-pro` for the other tiers.
+1. Get a key at [thestatic.tv/dashboard](https://thestatic.tv/dashboard) (the DCL Scenes tab). Every key starts with `dcls_`; its tier is set on the key, not by the prefix, and Standard is a paid tier.
+2. Put it in `src/index.ts` in place of `dcls_YOUR_API_KEY_HERE`.
+3. Register the scene's parcel (or its World name) on the dashboard. Chat, watch time and likes are signed requests that thestatic.tv checks against the scene deployed where you registered it; without the registration none of them work.
 
-## Cross-repo dependencies
+## Deploy
 
-- `thestatic-dcl-sdk` - publishes `@thestatic-tv/dcl-sdk` to npm
-- `thestatic-tv` - backend API this scene talks to
+- `npm run deploy` publishes to the parcels in `scene.json` (`0,0` here). Set them to land you own or may deploy to first.
+- `npm run deploy:test` deploys to Decentraland Worlds instead, and needs a World name you own in `scene.json` (`"worldConfiguration": { "name": "yourname.dcl.eth" }`). The template sets none.
+
+## SDK docs
+
+The SDK's README is its documentation: on its npm page, https://www.npmjs.com/package/@thestatic-tv/dcl-sdk, and after `npm install` at `node_modules/@thestatic-tv/dcl-sdk/README.md` (its types in `dist/index.d.ts` beside it). Tiers and pricing: [thestatic.tv/info](https://thestatic.tv/info).
+
+## Other tiers
+
+| Template | Has |
+|---|---|
+| [Free](https://github.com/thestatic-tv/thestatic-dcl-free) | Visitor tracking only |
+| [Pro](https://github.com/thestatic-tv/thestatic-dcl-pro) | Everything here, plus the in-scene Admin Panel |
