@@ -89,8 +89,7 @@ function stopVideoOnScreen() {
 // VIDEO SELECT CALLBACK - Called when user picks a video from Guide
 // =============================================================================
 function handleVideoSelect(video: GuideVideo) {
-  // Play the selected video
-  playVideoOnScreen(video.src)
+  // The SDK has already played the pick through onVideoPlay (and paused the radio): play nothing here
 
   // Update video label (demo only - delete this line)
   if (videoLabel) TextShape.getMutable(videoLabel).text = video.name
@@ -113,39 +112,32 @@ export function main() {
     apiKey: getDemoKey('dcls_YOUR_API_KEY_HERE'),  // <-- Put your key here
     onVideoPlay: (url) => playVideoOnScreen(url),
     onVideoStop: () => stopVideoOnScreen(),
+    // Static Radio: a RADIO button and its free stations; nothing plays until a visitor picks one
+    // radio: { autoplay: true, station: 'chill' },   // start a station on arrival
+    // radio: false,                                  // no radio (a scene with its own)
     guideUI: { onVideoSelect: handleVideoSelect },
     chatUI: { position: 'right' }
   })
 
-  // Initialize UI modules
-  initializeUI()
+  // The guide and chat exist once the session's answer names the tier
+  staticTV.onFeaturesReady().then(() => {
+    staticTV.guideUI?.init()
+    staticTV.chatUI?.init()
+  })
 }
 
 // =============================================================================
-// UI INIT - Wait for tier detection then initialize Guide/Chat
-// =============================================================================
-async function initializeUI() {
-  // Wait up to 10 seconds for tier to be detected
-  let attempts = 0
-  while (staticTV.isFree && attempts < 20) {
-    await new Promise(r => setTimeout(r, 500))
-    attempts++
-  }
-
-  if (staticTV.guideUI) await staticTV.guideUI.init()
-  if (staticTV.chatUI) await staticTV.chatUI.init()
-}
-
-// =============================================================================
-// UI RENDERER - Required for Guide/Chat to appear (MUST be outside main)
+// UI RENDERER - Required for the SDK's buttons and panels to appear (MUST be outside main)
 // =============================================================================
 ReactEcsRenderer.setUiRenderer(() => {
   if (!staticTV) return null
   return ReactEcs.createElement(UiEntity, {
     uiTransform: { width: '100%', height: '100%', positionType: 'absolute' },
     children: [
-      staticTV.guideUI?.getComponent(),
-      staticTV.chatUI?.getComponent()
+      staticTV.guideUI?.getComponent(),   // VIDEOS: the channel guide
+      staticTV.chatUI?.getComponent(),    // CHAT
+      staticTV.radioComponent(),          // RADIO: Static Radio's free stations
+      staticTV.noticeComponent()          // the SDK's notices (a channel offline, a locked stream)
     ].filter(Boolean)
   })
 })

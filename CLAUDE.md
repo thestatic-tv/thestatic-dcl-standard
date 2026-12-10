@@ -4,7 +4,7 @@ Notes for an AI assistant (or you) working in a clone of this template. The READ
 
 ## What this is
 
-A starter Decentraland scene (SDK 7) connected to [thestatic.tv](https://thestatic.tv) through the [`@thestatic-tv/dcl-sdk`](https://www.npmjs.com/package/@thestatic-tv/dcl-sdk) package on its STANDARD tier: a video screen fed by thestatic.tv's channels, the Guide UI (the on-screen GUIDE button), the Chat UI (CHAT), watch time and visitor analytics.
+A starter Decentraland scene (SDK 7) connected to [thestatic.tv](https://thestatic.tv) through the [`@thestatic-tv/dcl-sdk`](https://www.npmjs.com/package/@thestatic-tv/dcl-sdk) package on its STANDARD tier: a video screen fed by thestatic.tv's channels, the Guide UI (the on-screen VIDEOS button), the Chat UI (CHAT), Static Radio's free stations (RADIO), watch time and visitor analytics.
 
 ## Files
 
@@ -26,8 +26,10 @@ staticTV = new StaticTVClient({
 ```
 
 - The scene owns the screen: the SDK says what to play through `onVideoPlay` and `onVideoStop`. With the key alone, a guide pick plays nowhere.
-- The guide and chat exist only once the session's answer names the tier, so `initializeUI()` waits (up to 10 seconds) before it starts them.
-- `ReactEcsRenderer.setUiRenderer` draws `staticTV.guideUI` and `staticTV.chatUI`; without it they never appear.
+- The guide and chat exist only once the session's answer names the tier, so `main()` starts them in `staticTV.onFeaturesReady()`.
+- `ReactEcsRenderer.setUiRenderer` draws `staticTV.guideUI`, `staticTV.chatUI`, `staticTV.radioComponent()` and `staticTV.noticeComponent()`; without it none of them appear.
+- Static Radio is on for a Standard or Pro key: nothing plays until a visitor picks a station, a pick stops the video and a video pauses the radio. `radio: { autoplay: true, station: 'chill' }` starts one on arrival; `radio: false` turns it off. It plays only on the deployed scene registered to the key.
+- Your own toolbar buttons start at `staticTV.firstSceneSlot`, so none lands on RADIO.
 
 ## Run it
 

@@ -106,7 +106,7 @@ Material.setPbrMaterial(videoLabelBack, { albedoColor: COLORS.darkPanel })
 // Video label (export to index for updating)
 const videoLabelEntity = engine.addEntity()
 Transform.create(videoLabelEntity, { position: Vector3.create(8, 0.7, 14.7), rotation: Quaternion.fromEulerDegrees(0, 0, 0) })
-TextShape.create(videoLabelEntity, { text: 'Click GUIDE to browse channels', fontSize: 1.5, textColor: COLORS.cyan, width: 10 })
+TextShape.create(videoLabelEntity, { text: 'Click VIDEOS to browse channels', fontSize: 1.5, textColor: COLORS.cyan, width: 10 })
 index.setVideoLabel(videoLabelEntity)
 
 // Info Panel (south edge, opposite video screen)
@@ -130,7 +130,7 @@ TextShape.create(subtitleText, { text: 'STANDARD Tier Demo', fontSize: 2, textCo
 
 const descText = engine.addEntity()
 Transform.create(descText, { position: Vector3.create(8, 2.5, 1.2), rotation: Quaternion.fromEulerDegrees(0, 180, 0) })
-TextShape.create(descText, { text: 'Video Screen + Guide UI + Chat\nClick GUIDE or CHAT buttons to try!', fontSize: 1.4, textColor: Color4.Gray(), width: 12 })
+TextShape.create(descText, { text: 'Video Screen + Guide UI + Chat\nClick VIDEOS, CHAT or RADIO to try!', fontSize: 1.4, textColor: Color4.Gray(), width: 12 })
 
 // Buttons
 const dashboardButton = engine.addEntity()
