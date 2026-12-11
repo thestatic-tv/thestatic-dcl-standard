@@ -23,7 +23,7 @@ export function setVideoLabel(entity: any) { videoLabel = entity }
 
 // ===========================================================================
 //                     thestatic.tv - STANDARD Tier
-//           Get your key: https://thestatic.tv
+//           Get your key: https://thestatic.tv/dashboard
 // ===========================================================================
 
 

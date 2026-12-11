@@ -4,12 +4,12 @@ Notes for an AI assistant (or you) working in a clone of this template. The READ
 
 ## What this is
 
-A starter Decentraland scene (SDK 7) connected to [thestatic.tv](https://thestatic.tv) through the [`@thestatic-tv/dcl-sdk`](https://www.npmjs.com/package/@thestatic-tv/dcl-sdk) package on its STANDARD tier: a video screen fed by thestatic.tv's channels, the Guide UI (the on-screen VIDEOS button), the Chat UI (CHAT), Static Radio's free stations (RADIO), watch time and visitor analytics.
+A starter Decentraland scene (SDK 7) connected to [thestatic.tv](https://thestatic.tv) through the [`@thestatic-tv/dcl-sdk`](https://www.npmjs.com/package/@thestatic-tv/dcl-sdk) package on its STANDARD tier: a video screen fed by thestatic.tv's channels, the Guide UI (the on-screen VIDEOS button), the Chat UI (CHAT), Static Radio's free stations (RADIO), watch time and visitor analytics, and on thestatic.tv the dashboard's visitor stats for the scene.
 
 ## Files
 
 - `src/index.ts`: the scene. It builds the screen, plays what the SDK hands it and draws the SDK's UI.
-- `src/DELETE_THIS_DEMO.ts`: a demo key and the demo visuals (floor, frame, info panel, buttons). When you use your own key, delete it and its imports at the top of `index.ts`, and pass your key to `StaticTVClient` directly.
+- `src/DELETE_THIS_DEMO.ts`: a demo key and the demo visuals (floor, frame, the features board, buttons, the live status board: the session, IN SCENE or OUTSIDE with your position, the players in and near the scene). When you use your own key, delete it and its imports at the top of `index.ts`, and pass your key to `StaticTVClient` directly.
 - `scene.json`: parcels, spawn point, title. `package.json`: the SDK and Decentraland's tools.
 - Code style: the Prettier settings in `package.json` (no semicolons, single quotes, 120 columns).
 
@@ -60,4 +60,4 @@ The SDK's README is its documentation: on its npm page, https://www.npmjs.com/pa
 | Template | Has |
 |---|---|
 | [Free](https://github.com/thestatic-tv/thestatic-dcl-free) | Visitor tracking only |
-| [Pro](https://github.com/thestatic-tv/thestatic-dcl-pro) | Everything here, plus the in-scene Admin Panel |
+| [Pro](https://github.com/thestatic-tv/thestatic-dcl-pro) | Everything here, plus the in-scene Admin Panel (with Decentraland's Live Streaming, DCL STREAM) and the Scene Panel on thestatic.tv |
